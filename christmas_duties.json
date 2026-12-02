@@ -1,6 +1,12 @@
 {
   "overrides": [
     {
+      "date": "2026-12-02",
+      "duty": "SATURDAY"
+    },
+    {
+  "overrides": [
+    {
       "date": "2026-12-24",
       "duty": "SATURDAY"
     },
