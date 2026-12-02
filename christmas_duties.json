@@ -1,51 +1,12 @@
 {
   "overrides": [
-    {
-      "date": "2026-12-03",
-      "duty": "SATURDAY"
-    },
-    {
-  "overrides": [
-    {
-      "date": "2026-12-24",
-      "duty": "SATURDAY"
-    },
-    {
-      "date": "2026-12-26",
-      "duty": "SUNDAY"
-    },
-    {
-      "date": "2026-12-28",
-      "duty": "SATURDAY"
-    },
- {
-      "date": "2026-12-29",
-      "duty": "SATURDAY"
-    },
- {
-      "date": "2026-12-30",
-      "duty": "SATURDAY"
-    },
- {
-      "date": "2026-12-31",
-      "duty": "SATURDAY"
-    },
- {
-      "date": "2027-01-01",
-      "duty": "SUNDAY"
-    }
+    {"date": "2026-12-03", "duty": "SATURDAY"},
+    {"date": "2026-12-24", "duty": "SATURDAY"},
+    {"date": "2026-12-26", "duty": "SUNDAY"},
+    {"date": "2026-12-28", "duty": "SATURDAY"},
+    {"date": "2026-12-29", "duty": "SATURDAY"},
+    {"date": "2026-12-30", "duty": "SATURDAY"},
+    {"date": "2026-12-31", "duty": "SATURDAY"},
+    {"date": "2027-01-01", "duty": "SUNDAY"}
   ]
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
