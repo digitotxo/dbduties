@@ -6,7 +6,7 @@
   --day-mf: #14b8a6;
   --stripe-mf: #14b8a6;
   --accent: #d47837;
-  --zone-color:  #19B9D4;  /* teal */
+  --zone-color:#1E3A8A;  /* DZ1: navy */
   --bg:#f7f7f7;
   --card:#fff;
   --grey:#eef0f2;
@@ -45,7 +45,6 @@ body{margin:0;padding:24px;background:var(--bg);
 .handover {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap:     /* keep centered vertically */
-   border-top: 1px dashed transparent;
+  align-items: center;     /* keep centered vertically */
   min-height: 44px;        /* ensures consistent height */
 }
