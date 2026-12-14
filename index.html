@@ -157,20 +157,15 @@ select{
 <p>2️⃣ Return to this page.</p>
 <p>3️⃣ Tap the logo above.</p>
 <p>4️⃣ Your duty card will open automatically.</p>
-</div></div><div class="card"><h2>Manual Lookup</h2><p>Can't use the SMS? Enter the duty manually.</p><label>Zone</label>
+</div></div><div class="card"><h2>Manual Lookup</h2><p>Can't use the SMS? Enter the duty manually.</p><label>Garage</label>
 
-<select id="roster">
-<optgroup label="Donnybrook 1">
-<option>DZ1</option>
-<option>DZ2</option>
-<option value="BY">Bray</option>
-</optgroup>
-<optgroup label="Donnybrook 2">
-<option>DZ4</option>
-<option>DZ5</option>
-<option>L25</option>
-</optgroup>
-</select><label>Duty Number</label>
+<select id="garage" onchange="fillZones()">
+<option value="D1">Donnybrook 1</option>
+<option value="D2">Donnybrook 2</option>
+<option value="RS">Ringsend</option>
+</select><label>Zone</label>
+
+<select id="roster"></select><label>Duty Number</label>
 
 <input
 id="dutyNumber"
@@ -204,6 +199,21 @@ Made with ❤️ in Dublin
 </div></div><script>
 
 const BASE = "DONNYBROOK/";
+
+const GARAGES = {
+D1: [["DZ1","DZ1"],["DZ2","DZ2"],["BY","Bray"]],
+D2: [["DZ4","DZ4"],["DZ5","DZ5"],["L25","L25"]],
+RS: [["82","82"],["RZ1","RZ1"],["RZ2","RZ2"],["RZ3","RZ3"]]
+};
+
+function fillZones(){
+const zones = GARAGES[document.getElementById("garage").value];
+document.getElementById("roster").innerHTML =
+zones.map(z => '<option value="' + z[0] + '">' + z[1] + '</option>').join("");
+}
+
+fillZones();
+
 
 const bankHolidays = [
 "2026-01-01",
@@ -250,6 +260,10 @@ rosterMatch[1].toUpperCase();
 
 if(roster === "DZ3"){
     roster = "BY";
+}
+
+if(roster === "RD1"){
+    roster = "82";
 }
 
 let duty =
