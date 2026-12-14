@@ -130,8 +130,13 @@ document.getElementById("dateText").innerHTML =
 "Your duty for " + date + " is ready.";
 }
 
+const RINGSEND_ZONES = ["82","RZ1","RZ2","RZ3"];
+
+const garageFolder =
+RINGSEND_ZONES.includes(roster) ? "RINGSEND/" : "DONNYBROOK/";
+
 const dutyUrl =
-"DONNYBROOK/" +
+garageFolder +
 roster + "_" + type +
 "/" +
 roster + "-" + duty +
