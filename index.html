@@ -238,6 +238,9 @@ await navigator.clipboard.readText();
 const rosterMatch =
 text.match(
 /Roster\s*:\s*([A-Z0-9]+)\s*\/\s*([A-Z0-9]+)/i
+) ||
+text.match(
+/Duty\s*:\s*([A-Z0-9]+)\s*\/\s*([A-Z0-9]+)/i
 );
 
 const dateMatch =
@@ -293,6 +296,12 @@ let type = "MF";
 
 if(bankHolidays.includes(isoDate)){
     type = "SUN";
+}
+else if(/Sundays?\s+Duty/i.test(text)){
+    type = "SUN";
+}
+else if(/Saturdays?\s+Duty/i.test(text)){
+    type = "SAT";
 }
 else if(date.getDay() === 0){
     type = "SUN";
