@@ -107,7 +107,7 @@ params.get("date") || "";
 const roster =
 params.get("roster");
 
-const duty =
+let duty =
 params.get("duty");
 
 const type =
@@ -131,6 +131,12 @@ document.getElementById("dateText").innerHTML =
 }
 
 const RINGSEND_ZONES = ["82","RZ1","RZ2","RZ3"];
+
+// Ringsend cards are named by the last two digits of the duty number
+// (duty 216 -> 82-16, duty 401 -> RZ2-01), so a full duty number works too.
+if(RINGSEND_ZONES.includes(roster) && /^\d{3,}$/.test(duty)){
+    duty = duty.slice(-2);
+}
 
 const garageFolder =
 RINGSEND_ZONES.includes(roster) ? "RINGSEND/" : "DONNYBROOK/";
