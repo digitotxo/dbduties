@@ -228,6 +228,25 @@ const bankHolidays = [
 "2026-12-28"
 ];
 
+// Special operating days (e.g. Christmas) from christmas_duties.json
+// take priority over the bank holiday list and the weekday.
+async function getDayOverride(isoDate){
+try{
+const res = await fetch("christmas_duties.json", {cache:"no-store"});
+const data = await res.json();
+const hit = (data.overrides || []).find(o => o.date === isoDate);
+if(!hit) return null;
+const d = String(hit.duty).toUpperCase();
+if(d.startsWith("SAT")) return "SAT";
+if(d.startsWith("SUN")) return "SUN";
+if(d === "MF" || d.startsWith("MON") || d.startsWith("WEEK")) return "MF";
+return null;
+}
+catch(e){
+return null;
+}
+}
+
 async function openCopiedDuty(){
 
 try{
@@ -294,7 +313,13 @@ String(day).padStart(2,"0");
 
 let type = "MF";
 
-if(bankHolidays.includes(isoDate)){
+const override =
+await getDayOverride(isoDate);
+
+if(override){
+    type = override;
+}
+else if(bankHolidays.includes(isoDate)){
     type = "SUN";
 }
 else if(/Sundays?\s+Duty/i.test(text)){
